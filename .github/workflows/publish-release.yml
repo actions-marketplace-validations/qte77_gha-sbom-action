@@ -1,0 +1,26 @@
+---
+name: Publish Release
+
+# Manual retry: tag-release publishes new tags itself; dispatch this only to
+# retry or to publish an older tag.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to publish (empty = latest v* tag)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    uses: qte77/.github/.github/workflows/publish-release.yml@b5b6c4146287bc771a77f79ffc745c37cf3b143e  # v0.1.4
+    permissions:
+      contents: write
+    with:
+      tag: ${{ inputs.tag }}
+...

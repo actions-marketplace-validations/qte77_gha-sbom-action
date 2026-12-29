@@ -1,0 +1,25 @@
+---
+name: Bump Version
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump_type:
+        description: "Version bump type"
+        required: true
+        type: choice
+        options: [patch, minor, major]
+
+permissions:
+  contents: read
+
+jobs:
+  bump:
+    uses: qte77/.github/.github/workflows/bump-version.yml@b5b6c4146287bc771a77f79ffc745c37cf3b143e  # v0.1.4
+    permissions:
+      contents: write
+      pull-requests: write
+    with:
+      bump_type: ${{ inputs.bump_type }}
+      sync_lockfile: true
+...

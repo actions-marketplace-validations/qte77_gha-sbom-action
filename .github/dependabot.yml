@@ -1,11 +1,28 @@
 version: 2
 updates:
   - package-ecosystem: "github-actions"
+    # Reason: "/" also covers the root action.yml (Dependabot bumped its setup-uv pin in #33).
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      actions-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      actions-version-updates:
+        applies-to: "version-updates"
+        patterns: ["*"]
 
-  - package-ecosystem: "pip"
+  - package-ecosystem: "uv"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      python-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      python-version-updates:
+        applies-to: "version-updates"
+        patterns: ["*"]
